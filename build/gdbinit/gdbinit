@@ -1,0 +1,2 @@
+source C:/Espressif/frameworks/esp-idf-v5.5.5/Proyecto-Invernadero/build/gdbinit/symbols
+source C:/Espressif/frameworks/esp-idf-v5.5.5/Proyecto-Invernadero/build/gdbinit/connect
