@@ -1,2 +1,2 @@
-source C:/Espressif/frameworks/esp-idf-v5.5.5/Proyecto-Invernadero/build/bootloader/gdbinit/symbols
-source C:/Espressif/frameworks/esp-idf-v5.5.5/Proyecto-Invernadero/build/bootloader/gdbinit/connect
+source C:/Users/chuch/OneDrive/Desktop/IOT/ProyectoIoT/build/bootloader/gdbinit/symbols
+source C:/Users/chuch/OneDrive/Desktop/IOT/ProyectoIoT/build/bootloader/gdbinit/connect

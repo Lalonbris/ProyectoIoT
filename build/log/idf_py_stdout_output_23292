@@ -1,0 +1,54 @@
+Command: ninja flash
+[1/5] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\chuch\OneDrive\Desktop\IOT\ProyectoIoT\build && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/esp/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/Users/chuch/OneDrive/Desktop/IOT/ProyectoIoT/build/partition_table/partition-table.bin C:/Users/chuch/OneDrive/Desktop/IOT/ProyectoIoT/build/Proyecto-Invernadero.bin"
+Proyecto-Invernadero.bin binary size 0x173050 bytes. Smallest app partition is 0x177000 bytes. 0x3fb0 bytes (1%) free.
+Warning: The smallest app partition is nearly full (1% free space left)!
+[2/5] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\chuch\OneDrive\Desktop\IOT\ProyectoIoT\build\bootloader && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/esp/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/Users/chuch/OneDrive/Desktop/IOT/ProyectoIoT/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5440 bytes. 0x2bc0 bytes (34%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] Running utility command for flash
+esptool --chip esp32c6 -p COM7 -b 460800 --before=default-reset --after=hard-reset write-flash --flash-mode dio --flash-freq 80m --flash-size 2MB 0x0 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 Proyecto-Invernadero.bin --skip-flashed
+esptool v5.7.0
+Serial port COM7:
+Connecting....
+Connected to ESP32-C6 on COM7:
+Chip type:          ESP32-C6 (QFN40) (revision v0.2)
+Features:           Wi-Fi 6, BT 5 (LE), IEEE802.15.4, Single Core + LP Core, 160MHz, Unknown Embedded Flash
+Crystal frequency:  40MHz
+MAC:                20:6e:f1:ff:fe:0b:e4:80
+BASE MAC:           20:6e:f1:0b:e4:80
+MAC_EXT:            ff:fe
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+
+Writing 'bootloader/bootloader.bin' at 0x00000000...
+SHA digest in image updated.
+Comparing flash contents against new data...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Compressed 21568 bytes to 13725...
+Writing at 0x00005440 ------------------------------ 100.0% 13.40kB/13.40kB [0s] 
+Wrote 21568 bytes (13725 compressed) at 0x00000000 in 0.5 seconds (334.3 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+Comparing flash contents against new data...
+'partition_table/partition-table.bin' at 0x00008000 already in flash, skipping write.
+
+Writing 'Proyecto-Invernadero.bin' at 0x00010000...
+Comparing flash contents against new data...
+Flash will be erased from 0x00010000 to 0x00183fff...
+Compressed 1519696 bytes to 958187...
+Writing at 0x0001bfe5  -----------------------------   1.7% 16.00kB/935.73kB [0s] Writing at 0x00028ce3 - ----------------------------   3.4% 32.00kB/935.73kB [0s] Writing at 0x000319a2 - ----------------------------   5.1% 48.00kB/935.73kB [1s] Writing at 0x00036626 -- ---------------------------   6.8% 64.00kB/935.73kB [1s] Writing at 0x0003b5fa -- ---------------------------   8.5% 80.00kB/935.73kB [2s] Writing at 0x00040e95 --- --------------------------  10.3% 96.00kB/935.73kB [2s] Writing at 0x00047cd9 --- --------------------------  12.0% 112.00kB/935.73kB [2s] Writing at 0x00051bf1 ---- -------------------------  13.7% 128.00kB/935.73kB [3s] Writing at 0x00057adb ---- -------------------------  15.4% 144.00kB/935.73kB [3s] Writing at 0x0005dd7e ----- ------------------------  17.1% 160.00kB/935.73kB [4s] Writing at 0x00064438 ----- ------------------------  18.8% 176.00kB/935.73kB [4s] Writing at 0x0006ab10 ------ -----------------------  20.5% 192.00kB/935.73kB [5s] Writing at 0x00071428 ------ -----------------------  22.2% 208.00kB/935.73kB [5s] Writing at 0x0007794d ------- ----------------------  23.9% 224.00kB/935.73kB [5s] Writing at 0x0007dbdd ------- ----------------------  25.6% 240.00kB/935.73kB [6s] Writing at 0x00083ead -------- ---------------------  27.4% 256.00kB/935.73kB [6s] Writing at 0x00089ece -------- ---------------------  29.1% 272.00kB/935.73kB [7s] Writing at 0x0008fed2 --------- --------------------  30.8% 288.00kB/935.73kB [7s] Writing at 0x000962cc --------- --------------------  32.5% 304.00kB/935.73kB [8s] Writing at 0x0009c503 ---------- -------------------  34.2% 320.00kB/935.73kB [8s] Writing at 0x000a2a1f ---------- -------------------  35.9% 336.00kB/935.73kB [8s] Writing at 0x000a87c9 ----------- ------------------  37.6% 352.00kB/935.73kB [9s] Writing at 0x000aec09 ----------- ------------------  39.3% 368.00kB/935.73kB [9s] Writing at 0x000b583a ------------ -----------------  41.0% 384.00kB/935.73kB [10s] Writing at 0x000bb90c ------------ -----------------  42.7% 400.00kB/935.73kB [10s] Writing at 0x000c1a2b ------------- ----------------  44.5% 416.00kB/935.73kB [10s] Writing at 0x000c79a3 ------------- ----------------  46.2% 432.00kB/935.73kB [11s] Writing at 0x000cd5c9 -------------- ---------------  47.9% 448.00kB/935.73kB [11s] Writing at 0x000d3784 -------------- ---------------  49.6% 464.00kB/935.73kB [12s] Writing at 0x000da018 --------------- --------------  51.3% 480.00kB/935.73kB [12s] Writing at 0x000df9be --------------- --------------  53.0% 496.00kB/935.73kB [12s] Writing at 0x000e503a ---------------- -------------  54.7% 512.00kB/935.73kB [13s] Writing at 0x000eaaa6 ---------------- -------------  56.4% 528.00kB/935.73kB [13s] Writing at 0x000f0960 ----------------- ------------  58.1% 544.00kB/935.73kB [14s] Writing at 0x000f6b14 ----------------- ------------  59.8% 560.00kB/935.73kB [14s] Writing at 0x000fc52c ------------------ -----------  61.6% 576.00kB/935.73kB [14s] Writing at 0x00101d42 ------------------ -----------  63.3% 592.00kB/935.73kB [15s] Writing at 0x00107dd7 ------------------- ----------  65.0% 608.00kB/935.73kB [15s] Writing at 0x0010dd39 -------------------- ---------  66.7% 624.00kB/935.73kB [16s] Writing at 0x001138a8 -------------------- ---------  68.4% 640.00kB/935.73kB [16s] Writing at 0x00119a4c --------------------- --------  70.1% 656.00kB/935.73kB [16s] Writing at 0x0012016b --------------------- --------  71.8% 672.00kB/935.73kB [17s] Writing at 0x0012635d ---------------------- -------  73.5% 688.00kB/935.73kB [17s] Writing at 0x0012c1d6 ---------------------- -------  75.2% 704.00kB/935.73kB [18s] Writing at 0x00132066 ----------------------- ------  76.9% 720.00kB/935.73kB [18s] Writing at 0x00137f45 ----------------------- ------  78.7% 736.00kB/935.73kB [19s] Writing at 0x0013df64 ------------------------ -----  80.4% 752.00kB/935.73kB [19s] Writing at 0x00143d07 ------------------------ -----  82.1% 768.00kB/935.73kB [19s] Writing at 0x001495db ------------------------- ----  83.8% 784.00kB/935.73kB [20s] Writing at 0x0014ee44 ------------------------- ----  85.5% 800.00kB/935.73kB [20s] Writing at 0x001547eb -------------------------- ---  87.2% 816.00kB/935.73kB [21s] Writing at 0x0015a8d8 -------------------------- ---  88.9% 832.00kB/935.73kB [21s] Writing at 0x00160759 --------------------------- --  90.6% 848.00kB/935.73kB [21s] Writing at 0x00166e48 --------------------------- --  92.3% 864.00kB/935.73kB [22s] Writing at 0x0016cb6a ---------------------------- -  94.0% 880.00kB/935.73kB [22s] Writing at 0x00172ab2 ---------------------------- -  95.8% 896.00kB/935.73kB [23s] Writing at 0x001784c5 -----------------------------   97.5% 912.00kB/935.73kB [23s] Writing at 0x0017e06f -----------------------------   99.2% 928.00kB/935.73kB [23s] Writing at 0x00183050 ------------------------------ 100.0% 935.73kB/935.73kB [24s] 
+Wrote 1519696 bytes (958187 compressed) at 0x00010000 in 24.2 seconds (502.8 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...
